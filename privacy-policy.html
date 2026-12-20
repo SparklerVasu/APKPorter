@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — APKPorter</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --text: #1f1d1a;
+      --muted: #5c564e;
+      --border: #e5ddd3;
+      --accent: #b34204;
+      --accent-soft: #ffdacc;
+      --code-bg: #f1ece6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #181715;
+        --card: #211f1c;
+        --text: #f3efea;
+        --muted: #b8b0a6;
+        --border: #35302b;
+        --accent: #ffb693;
+        --accent-soft: #5c260a;
+        --code-bg: #2a2622;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem 2rem;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 2rem 0 0.6rem;
+      font-size: 1.18rem;
+      color: var(--accent);
+    }
+    p, li { margin: 0.45rem 0; }
+    ul { padding-left: 1.35rem; }
+    code {
+      background: var(--code-bg);
+      padding: 0.12rem 0.38rem;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0 1.25rem;
+      font-weight: 500;
+    }
+    a { color: var(--accent); }
+    @media (max-width: 560px) {
+      main { padding: 1.5rem 1.2rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy for APKPorter</h1>
+    <div class="meta">
+      <span><strong>Effective Date:</strong> December 20, 2026</span>
+      <span><strong>App:</strong> APKPorter</span>
+      <span><strong>Package ID:</strong> <code>apkporter.com</code></span>
+    </div>
+
+    <p>APKPorter is a local-network utility that transfers Android test builds (APKs), documents, images, and videos from a Windows or Linux desktop to an Android device over your local Wi-Fi network.</p>
+
+    <div class="callout">
+      APKPorter does not operate cloud servers, require an account, display ads, or collect or share personal data with the developer or third parties.
+    </div>
+
+    <h2>1. Data We Collect</h2>
+    <p><strong>We do not collect any personal data.</strong> APKPorter contains no analytics, advertising, crash reporting, or third-party tracking SDKs. No information from your device is sent to the developer or external servers.</p>
+
+    <h2>2. Information Handled Locally on Your Devices</h2>
+    <p>All pairing and transfer activity happens directly between your Android device and your paired Windows or Linux desktop over your local IPv4 Wi-Fi network:</p>
+    <ul>
+      <li><strong>Optional profile name &amp; phone label:</strong> Stored locally in app preferences and sent only to your paired desktop to help identify your device.</li>
+      <li><strong>Desktop-specific device identifier (<code>device_key</code>):</strong> A one-way SHA-256 hash combining the paired desktop's certificate fingerprint with a local identifier (<code>ANDROID_ID</code>, or a locally generated random seed if unavailable). Your raw <code>ANDROID_ID</code> is never transmitted.</li>
+      <li><strong>Pairing credentials &amp; desktop name:</strong> Saved locally in private app storage with Android backup disabled (<code>android:allowBackup="false"</code>). The desktop stores only hashes of paired-phone credentials.</li>
+      <li><strong>Received files &amp; APKs:</strong> Kept in private app storage on your Android device until replaced, deleted, or when you clear storage / uninstall the app. Supported previews (PDF, DOCX, XLSX/XLSM/XLS, CSV, images, and videos) are rendered on-device.</li>
+      <li><strong>APK install status:</strong> After you confirm or cancel an installation through Android's system installer, the result status is sent back only to your paired desktop on the local network.</li>
+      <li><strong>Theme preference:</strong> Light, Dark, or System mode is stored locally on your device.</li>
+    </ul>
+
+    <h2>3. Permissions Used</h2>
+    <ul>
+      <li><strong>Camera (<code>android.permission.CAMERA</code>):</strong> Used strictly on-device to scan the single-use QR pairing code shown by your desktop app. No photos or videos are recorded, stored, or uploaded.</li>
+      <li><strong>Internet &amp; Network State (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Used exclusively for local-network discovery (mDNS) and certificate-pinned HTTPS communication with your paired desktop on the same LAN. Cleartext HTTP traffic is disabled (<code>android:usesCleartextTraffic="false"</code>).</li>
+      <li><strong>Request Install Packages (<code>REQUEST_INSTALL_PACKAGES</code>):</strong> Used only when you tap <strong>Install APK</strong> on a received build. Android always asks for your explicit approval before installing any app.</li>
+    </ul>
+
+    <h2>4. Security</h2>
+    <ul>
+      <li>All transfers use <strong>HTTPS with certificate pinning</strong> tied to the identity scanned from the desktop's single-use QR code (expires after 2 minutes).</li>
+      <li>Android automatic backups are disabled (<code>allowBackup="false"</code>).</li>
+      <li>No files or metadata are routed through cloud relays.</li>
+    </ul>
+
+    <h2>5. Data Sharing and Third Parties</h2>
+    <p>APKPorter does <strong>not</strong> sell, rent, or share user data with third parties. Open-source libraries included in the app (AndroidX Core KTX, Google Material Components, ZXing, OkHttp, and JExcelAPI) are used strictly for local functionality and are not configured to send telemetry to the developer.</p>
+
+    <h2>6. Data Retention and Deletion</h2>
+    <ul>
+      <li><strong>On Android:</strong> Uninstall APKPorter or clear its app storage in Android Settings to remove all saved pairings, preferences, and received files.</li>
+      <li><strong>On Desktop:</strong> Choose <strong>Forget</strong> on any paired phone row in <strong>Paired phones</strong> to remove its saved credential hash.</li>
+    </ul>
+
+    <h2>7. Children's Privacy</h2>
+    <p>APKPorter is a developer/utility tool and does not knowingly collect any personal information from anyone, including children under 13.</p>
+
+    <h2>8. Changes to This Privacy Policy</h2>
+    <p>If APKPorter's features or data handling change, we will update this policy at this same URL with a revised effective date.</p>
+
+    <h2>9. Contact</h2>
+    <ul>
+      <li><strong>Email:</strong> <code>[your-email@example.com]</code></li>
+      <li><strong>GitHub:</strong> <a href="https://github.com/SparklerVasu/APKPorter">https://github.com/SparklerVasu/APKPorter</a></li>
+    </ul>
+  </main>
+</body>
+</html>
